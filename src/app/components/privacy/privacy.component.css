@@ -1,0 +1,6 @@
+/* Long-form legal text: the global `text-wrap: balance` only applies to short
+   paragraphs, so mixed lengths wrap inconsistently. Fill lines normally. */
+p {
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}

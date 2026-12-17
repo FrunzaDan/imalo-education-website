@@ -1,0 +1,66 @@
+.cookie-banner {
+  position: fixed;
+  z-index: 995;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  max-width: 32rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: var(--dark-main-color);
+  background: var(--light-main-color);
+  border: 0.2rem solid var(--cyan-main-color);
+  border-radius: 1.4rem;
+  box-shadow: 0 0 20px 1px rgba(0, 0, 0, 0.3);
+  font-size: 1.05rem;
+  line-height: 1.45;
+  animation: cookie-banner-in 400ms ease-out;
+}
+
+.cookie-banner h2 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.cookie-banner p {
+  margin: 0;
+}
+
+.cookie-banner-link {
+  color: var(--cyan-darker-color);
+  text-decoration: underline;
+}
+
+/* Both answers look the same, so refusing is as easy as accepting. */
+.cookie-banner-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.cookie-banner-actions .generic-button {
+  flex: 1;
+  height: auto;
+  padding: 0.75rem;
+}
+
+/* Answered: it fades back out, and can't be clicked a second time meanwhile. */
+.cookie-banner.leaving {
+  pointer-events: none;
+  animation: cookie-banner-out 400ms ease-in forwards;
+}
+
+@keyframes cookie-banner-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes cookie-banner-out {
+  to {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
