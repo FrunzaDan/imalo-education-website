@@ -33,7 +33,7 @@ It's the program's public face on the internet: a place where parents can find o
 │  file for every page,    │        │   Language ◄── taken from the URL (/de or not)    │
 │  in both languages       │        │   Gallery ◄── galleryImages.json                  │
 └──────────────────────────┘        │   Contact form ──► EmailJS ──► Imalo's inbox      │
-                                    │   Firebase Analytics (loaded after start-up)      │
+                                    │   Firebase Analytics (only after cookie consent)  │
                                     └───────────────────────────────────────────────────┘
 ```
 
@@ -91,7 +91,7 @@ Clicking a photo opens it in a lightbox. You can move through the photos with th
 
 ### The contact form
 
-The form checks the email, phone and message in the browser, then sends them through **EmailJS**, a service that delivers emails from a web page using a template, so no mail server is needed. The visitor sees a success or failure message.
+The form checks the name, email, phone and message in the browser, then sends them through **EmailJS**, a service that delivers emails from a web page using a template, so no mail server is needed. The visitor sees a success or failure message.
 
 ### How the pages are built and served
 
@@ -106,7 +106,7 @@ Every route, in both languages, is **pre-rendered** at build time into its own H
 | `@angular/*` (core, router, forms, common) | The framework, routing (with view transitions) and the contact form. |
 | `@angular/ssr`, `@angular/platform-server` | Pre-rendering every page to static HTML at build time. |
 | `@emailjs/browser` | Sends the contact form by email, straight from the browser. |
-| `firebase` | Firebase Analytics only, loaded in a separate chunk after the page has started, and never during pre-rendering. |
+| `firebase` | Firebase Analytics only, loaded in a separate chunk once the visitor accepts cookies, and never during pre-rendering. |
 | `bootstrap-icons` | Icons; only the ones used are bundled, as a small subset font. |
 | `rxjs` | Reacting to navigation (for the language) and loading the gallery file. |
 | `vitest`, `jsdom` | Unit tests. |
@@ -164,7 +164,7 @@ firebase deploy        # Firebase project "imalo-education" (.firebaserc)
 - **Fully pre-rendered.** Parents searching for an afterschool program find complete pages in both languages, and the site loads instantly.
 - **No backend.** The contact form goes through EmailJS, and hosting only serves files, so there's nothing to run or maintain.
 - **The gallery in a JSON file.** Adding a photo means adding an image and one entry, with no code change.
-- **Analytics loaded late**, so it never slows down the first view.
+- **Analytics only with consent.** A cookie banner asks first, and the answer can be changed from the footer (`ConsentService`). It also loads late, so it never slows down the first view.
 
 ---
 

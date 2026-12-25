@@ -1,6 +1,6 @@
 # Imalo Education Website
 
-This is the public website for Imalo, a German-language afterschool program in Sibiu, Romania. It tells parents what the program offers, shows the schedule and a photo gallery, and lets them get in touch through a contact form. The whole site is available in Romanian and German, with each language on its own URLs so search engines can index both. Every page is prerendered at build time and served from Firebase Hosting, and Firebase Analytics loads only after the page has started. There's no backend: the contact form sends email from the browser through EmailJS, and the gallery is driven by a JSON file.
+This is the public website for Imalo, a German-language afterschool program in Sibiu, Romania. It tells parents what the program offers, shows the schedule and a photo gallery, and lets them get in touch through a contact form. The whole site is available in Romanian and German, with each language on its own URLs so search engines can index both. Every page is prerendered at build time and served from Firebase Hosting, and Firebase Analytics loads only if the visitor accepts it in the cookie banner. There's no backend: the contact form sends email from the browser through EmailJS, and the gallery is driven by a JSON file.
 
 ---
 
@@ -9,15 +9,15 @@ This is the public website for Imalo, a German-language afterschool program in S
 - **Two languages with their own URLs:** Romanian pages live at the root and German pages under `/de`. The navbar toggle switches language while keeping you on the same page, the `<html lang>` attribute follows the URL, and each page gets `hreflang` alternate links so search engines know the two versions belong together.
 - **Program pages:** Home, about us, offers, schedule and gallery exist in both languages, and there's a Romanian-only privacy policy page. Each route is lazy-loaded, and page changes use the browser's View Transitions.
 - **Photo gallery:** Images open in a lightbox that you can move through with the mouse or the keyboard (arrow keys, Escape to close). Image descriptions come in both languages from `galleryImages.json`, and the lightbox animates with Angular's built-in enter and leave bindings.
-- **Contact form:** A validated form (email, phone, message) sends messages through EmailJS straight from the browser, and shows success or failure messages.
+- **Contact form:** A validated form (name, email, phone, message) sends messages through EmailJS straight from the browser, and shows success or failure messages.
 - **SEO:** Each page sets its own title, meta description, Open Graph/Twitter tags and canonical URL. Every route is prerendered at build time, so search engines get complete HTML.
-- **Analytics:** Firebase Analytics is loaded in a separate chunk after the app starts, so it doesn't slow the first render.
+- **Analytics:** Firebase Analytics only starts once the visitor accepts the cookie banner (`ConsentService`), and loads in a separate chunk so it doesn't slow the first render. The answer can be changed from the footer.
 
 ---
 
 ## Tech Stack
 
-- **Frontend:** Angular 22.2 (standalone components, signals, zoneless), TypeScript, per-component CSS, a vendored subset of Bootstrap's grid/utility CSS, a subset of the Bootstrap Icons font
+- **Frontend:** Angular 22.3 (standalone components, signals, zoneless), TypeScript, per-component CSS, a vendored subset of Bootstrap's grid/utility CSS, a subset of the Bootstrap Icons font
 - **Backend:** N/A. Build-time prerendering via `@angular/ssr` (`outputMode: "static"`), no server
 - **Database / Storage:** N/A. Gallery data is a static JSON file in `public/assets/`
 - **Tooling & Other:** Firebase JS SDK (Analytics), EmailJS, Vitest + jsdom, ESLint (angular-eslint), Prettier, Firebase Hosting
