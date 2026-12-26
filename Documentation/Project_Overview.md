@@ -133,14 +133,15 @@ The styling is per-component CSS plus a small hand-picked subset of Bootstrap's 
 ### Build and check
 
 ```bash
-./build.sh             # npm ci, format check, lint, build, tests (--skip-tests to skip tests)
+./build.sh             # npm ci and the production build
+./build-test.sh        # build.sh, then format check, lint, tests (--skip-tests to skip tests)
 ```
 
 ### Deploy
 
 ```bash
-npm run build          # output: dist/imalo-education/browser
-firebase deploy        # Firebase project "imalo-education" (.firebaserc)
+./publish.sh           # full check, then deploys dist/imalo-education/browser to the Firebase project "imalo-education" (.firebaserc)
+./publish.sh --dry-run # the same checks and build, deploys nothing
 ```
 
 `npm run build` also copies the pre-built `404/index.html` to `404.html`, which Firebase serves for unknown addresses.

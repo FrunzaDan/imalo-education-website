@@ -53,8 +53,10 @@ To change the gallery, edit `public/assets/galleryImages.json` (image path plus 
 The scripts in the repo root do the usual steps for you:
 
 ```bash
-./build.sh               # npm ci, format check, lint, build, unit tests (--skip-tests to skip them)
-./run.sh                 # dev server, opened in your browser (runs npm ci first if node_modules is missing)
+./build.sh               # npm ci and the production build
+./build-test.sh          # build.sh, then format check, lint and unit tests (--skip-tests to skip the tests)
+./publish.sh             # full check, then deploys to Firebase Hosting (--dry-run deploys nothing)
+./run.sh                 # dev server, opened in your browser (runs npm ci first if node_modules is missing or outdated)
 ```
 
 Or run the npm scripts yourself:
@@ -89,9 +91,10 @@ Unknown URLs redirect to `/404` (or `/de/404`).
 To deploy (Firebase project `imalo-education`, set in `.firebaserc`):
 
 ```bash
-npm run build
-firebase deploy
+./publish.sh
 ```
+
+It checks that you are logged in (`firebase login`) and that the project exists, asks you to type the project id, runs the full check and then deploys the fresh build.
 
 ---
 
