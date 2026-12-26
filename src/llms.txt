@@ -1,0 +1,24 @@
+# Imalo Education
+
+> Program afterschool în limba germană din Sibiu, pentru elevii din clasele primare, de la clasa pregătitoare până la clasa a IV-a.
+> Deutschsprachiges Afterschool-Programm in Sibiu für Grundschüler, von der Vorschule bis zur vierten Klasse.
+
+## Română
+
+- [Acasă](https://imalo-education.web.app/)
+- [Despre noi](https://imalo-education.web.app/about-us): centrul și Maria Solomon, cea care l-a fondat. Activitățile se desfășoară exclusiv în limba germană.
+- [Oferte educaționale](https://imalo-education.web.app/offers): școala de vară, Pachet Simplu și Pachet Complet în timpul anului școlar, activități extracuriculare. Ambele pachete includ masa de prânz și rezolvarea asistată a temelor; preluarea zilnică este inclusă doar în Pachetul Complet.
+- [Program](https://imalo-education.web.app/schedule): în timpul anului școlar, luni - vineri, 11:30 - 17:30; școala de vară, luni - vineri, 07:30 - 17:30. Sâmbăta și duminica este închis.
+- [Galerie](https://imalo-education.web.app/gallery): poze din incinta Imalo Education.
+- [Contact](https://imalo-education.web.app/contact): formular de contact, telefon și e-mail.
+- [Politica de confidențialitate](https://imalo-education.web.app/privacy)
+
+## Deutsch
+
+- [Startseite](https://imalo-education.web.app/de)
+- [Über uns](https://imalo-education.web.app/de/about-us): das Zentrum und seine Gründerin Maria Solomon. Die Aktivitäten werden ausschließlich in deutscher Sprache durchgeführt.
+- [Bildungsangebote](https://imalo-education.web.app/de/offers): Sommerschule, Grundpaket und Komplettes Paket während des Schuljahres, außerschulische Aktivitäten. Beide Pakete enthalten Mittagessen und betreute Hausaufgabenhilfe; die tägliche Abholung ist nur im Kompletten Paket inklusive.
+- [Programm](https://imalo-education.web.app/de/schedule): während des Schuljahres Montag - Freitag, 11:30 - 17:30; Sommerschule Montag - Freitag, 07:30 - 17:30. Samstag und Sonntag geschlossen.
+- [Galerie](https://imalo-education.web.app/de/gallery): Bilder von Imalo Education.
+- [Kontakt](https://imalo-education.web.app/de/contact): Kontaktformular, Telefon und E-Mail.
+- [Datenschutzerklärung (auf Rumänisch)](https://imalo-education.web.app/privacy)

@@ -43,7 +43,7 @@
   --orange-light-color-for-alpha: 255, 179, 71;
   --light-main-color: #fdf1e8;
   --dark-main-color: #394546;
-  --primary-font: 'Main', sans-serif;
+  --primary-font: 'Main', 'MainFallback', sans-serif;
   --bs-breakpoint-xs: 0;
   --bs-breakpoint-sm: 576px;
   --bs-breakpoint-md: 768px;
@@ -180,6 +180,17 @@ h1 h2 h3 h4 h5 h6 {
   font-family: 'Main';
   src: url(/assets/fonts/Lora-Medium.woff2) format('woff2');
   font-display: swap;
+}
+
+/* A local font stretched to Lora's metrics, so the text doesn't move when Lora replaces it.
+   The numbers come from the font files: work them out again if the font changes. */
+@font-face {
+  font-family: 'MainFallback';
+  src: local('Georgia');
+  size-adjust: 105.74%;
+  ascent-override: 95.14%;
+  descent-override: 25.91%;
+  line-gap-override: 0%;
 }
 
 .bi {
