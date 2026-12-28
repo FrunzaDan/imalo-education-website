@@ -1,7 +1,7 @@
 # Build and deploy
 
 Read when: a build or start fails, changing `firebase.json` or scripts, planning a deploy, or several agents work at once.
-Last verified: 2026-12-26, 301764f
+Last verified: 2026-12-28, f5897cc
 
 ## Build
 
@@ -14,8 +14,8 @@ Last verified: 2026-12-26, 301764f
 
 ## Deploy
 
-`./publish.sh` (project `imalo-education` in `.firebaserc`) is the user's to run: it checks the login and the project, asks for the project id, runs the full check, then deploys the
-fresh build (Hosting only). `--dry-run` deploys nothing and never contacts Firebase. A plain `firebase deploy` skips all that and ships whatever is in `dist/`.
+`./publish.sh` (project `imalo-education` in `.firebaserc`) is the user's to run: it checks the login and the project, asks for the project id, runs `build.sh`, then deploys the
+fresh build (Hosting only). It runs no checks or tests: `./build-test.sh` first. `--dry-run` deploys nothing and never contacts Firebase. A plain `firebase deploy` skips all that and ships whatever is in `dist/`.
 Whether the project still exists is UNKNOWN; the script says so if it doesn't.
 
 `firebase.json`: security headers, one-year caching for hashed bundles and `media/`, one week for `assets/`: give a changed picture a new name.

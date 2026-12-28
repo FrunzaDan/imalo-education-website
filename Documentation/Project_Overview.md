@@ -140,8 +140,8 @@ The styling is per-component CSS plus a small hand-picked subset of Bootstrap's 
 ### Deploy
 
 ```bash
-./publish.sh           # full check, then deploys dist/imalo-education/browser to the Firebase project "imalo-education" (.firebaserc)
-./publish.sh --dry-run # the same checks and build, deploys nothing
+./publish.sh           # builds, then deploys dist/imalo-education/browser to the Firebase project "imalo-education" (.firebaserc)
+./publish.sh --dry-run # the same build, deploys nothing
 ```
 
 `npm run build` also copies the pre-built `404/index.html` to `404.html`, which Firebase serves for unknown addresses.
